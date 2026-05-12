@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "PA 配液计算器",
+  "usingComponents": {
+    "labeled-input": "/components/labeled-input/index"
+  }
+}

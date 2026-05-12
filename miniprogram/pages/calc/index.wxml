@@ -1,0 +1,57 @@
+<view class="page">
+  <!-- 模式分段 -->
+  <view class="seg">
+    <view class="seg__item {{mode === 'precise' ? 'is-on' : ''}}" data-mode="precise" bindtap="switchMode">精确</view>
+    <view class="seg__item {{mode === 'estimate' ? 'is-on' : ''}}" data-mode="estimate" bindtap="switchMode">估算</view>
+  </view>
+
+  <!-- 共用字段 -->
+  <labeled-input label="PA 壶容量" unit="ml" value="{{form.vCannon}}" data-key="vCannon" bind:input="onField" />
+  <labeled-input label="目标 PIR" unit="%" value="{{form.pir}}" placeholder="如 2 或 0.5" data-key="pir" bind:input="onField" />
+  <labeled-input label="配制量" unit="ml" value="{{form.vFinal}}" data-key="vFinal" bind:input="onField" />
+
+  <!-- 精确模式独有 -->
+  <block wx:if="{{mode === 'precise'}}">
+    <labeled-input label="实测出水量" unit="ml" value="{{form.vOut}}" data-key="vOut" bind:input="onField" />
+  </block>
+
+  <!-- 估算模式独有 -->
+  <block wx:if="{{mode === 'estimate'}}">
+    <labeled-input label="喷芯口径" unit="mm" value="{{form.d}}" placeholder="如 1.25" data-key="d" bind:input="onField" />
+    <labeled-input label="压力" unit="bar" optional="{{true}}" value="{{form.p}}" placeholder="默认 120" data-key="p" bind:input="onField" />
+    <labeled-input label="流量" unit="L/min" optional="{{true}}" value="{{form.q}}" placeholder="可选" data-key="q" bind:input="onField" />
+  </block>
+
+  <!-- 错误 / 警告 -->
+  <view wx:if="{{errorMsg}}" class="alert alert-error">
+    <text class="ic">!</text><text>{{errorMsg}}</text>
+  </view>
+  <view wx:for="{{warnings}}" wx:key="*this" class="alert alert-warn">
+    <text class="ic">!</text><text>{{item}}</text>
+  </view>
+
+  <button class="btn-primary" bindtap="onCompute">计算</button>
+
+  <!-- 结果区 -->
+  <view wx:if="{{result}}" class="result">
+    <view class="result__row">
+      <text class="result__k">药剂</text>
+      <text class="result__v">{{result.vChemFmt}}<text class="result__u">ml</text></text>
+    </view>
+    <view class="result__row">
+      <text class="result__k">加水</text>
+      <text class="result__v">{{result.vWaterFmt}}<text class="result__u">ml</text></text>
+    </view>
+    <view class="result__meta" bindtap="toggleDetail">
+      R = {{result.RFmt}} · 计算明细 {{detailOpen ? '▴' : '▾'}}
+    </view>
+    <view wx:if="{{detailOpen}}" class="result__detail">
+      <text>V_chem 原始 = {{result.vChemRaw}} ml</text>
+      <text>V_water 原始 = {{result.vWaterRaw}} ml</text>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'estimate'}}" class="disclaimer">
+    估算模式基于经验校准的物理公式，实际值受 PA 壶旋钮档位、文丘里管设计、橡胶圈磨损、洗车机标称参数偏差等影响，误差可能 ±30%。介意精度请用精确模式做一次喷水实验校准。
+  </view>
+</view>
