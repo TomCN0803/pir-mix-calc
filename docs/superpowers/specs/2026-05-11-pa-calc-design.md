@@ -511,7 +511,7 @@ PIR 解析规则：去除空白后，**若字符串含 `%` 一律按百分数处
 ### 11.2 目录结构
 
 ```
-pir_mix_calc/
+pir-mix-calc/
 ├── docs/superpowers/specs/
 │   └── 2026-05-11-pa-calc-design.md   ← 本文档
 ├── miniprogram/

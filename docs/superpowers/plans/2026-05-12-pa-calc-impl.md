@@ -13,7 +13,7 @@
 ## 文件结构总览
 
 ```
-pir_mix_calc/
+pir-mix-calc/
 ├── package.json                                    # T1
 ├── tsconfig.json                                   # T1
 ├── jest.config.js                                  # T1
@@ -1838,7 +1838,7 @@ git commit -m "feat(page): 历史详情（再算一次 + 删除）"
 
   <view class="meta">
     <text>v1.0.0</text>
-    <text class="dim">反馈：github.com/TomCN0803/pir_mix_calc/issues</text>
+    <text class="dim">反馈：github.com/TomCN0803/pir-mix-calc/issues</text>
   </view>
 </view>
 ```
