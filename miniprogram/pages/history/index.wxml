@@ -1,0 +1,18 @@
+<view class="page">
+  <view wx:if="{{items.length === 0}}" class="empty">
+    <text>还没有计算记录</text>
+    <text class="empty__sub">在「计算」页点一次「计算」即可</text>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="row" data-id="{{item.id}}" bindtap="openDetail">
+    <view class="row__lead">
+      <view class="row__top">
+        <text class="row__recipe">{{item.recipeFmt}}<text class="row__u"> ml</text></text>
+        <text class="row__tag">{{item.modeLabel}}</text>
+      </view>
+      <text class="row__sub">{{item.subLine}}</text>
+    </view>
+    <text class="row__time">{{item.timeFmt}}</text>
+    <text class="row__chev">›</text>
+  </view>
+</view>
