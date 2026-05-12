@@ -1,0 +1,5 @@
+.about .block { margin-bottom: 32rpx; display: flex; flex-direction: column; gap: 12rpx; }
+.about .block__h { font-weight: 700; font-size: 30rpx; margin-bottom: 4rpx; }
+.about text { color: var(--text); font-size: 26rpx; line-height: 1.6; }
+.about .meta { display: flex; flex-direction: column; gap: 8rpx; margin-top: 32rpx; padding-top: 24rpx; border-top: 2rpx solid var(--border); font-size: 22rpx; }
+.about .meta .dim { color: var(--text-sub); }

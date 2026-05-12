@@ -1,0 +1,29 @@
+<view class="page about">
+  <view class="block">
+    <view class="block__h">什么是 PIR</view>
+    <text>PIR（Panel Impact Ratio）= 落在车身漆面的混合水流中，药剂所占的体积比。是药剂厂商指定使用浓度的标准方式。</text>
+  </view>
+
+  <view class="block">
+    <view class="block__h">精确模式公式</view>
+    <text>R = V_out / V_cannon</text>
+    <text>V_chem = V_final × R × p</text>
+    <text>V_water = V_final − V_chem</text>
+  </view>
+
+  <view class="block">
+    <view class="block__h">估算模式公式</view>
+    <text>R = R_ref × (D_ref / D)² × √(P_ref / P)</text>
+    <text>锚点：R_ref = 12, D_ref = 1.25 mm, P_ref = 120 bar（中等家用机校准）</text>
+  </view>
+
+  <view class="alert alert-warn">
+    <text class="ic">!</text>
+    <text>估算模式基于经验校准，误差可能 ±30%。介意精度请用精确模式做一次喷水实验校准。</text>
+  </view>
+
+  <view class="meta">
+    <text>v1.0.0</text>
+    <text class="dim">反馈：github.com/TomCN0803/pir_mix_calc/issues</text>
+  </view>
+</view>
