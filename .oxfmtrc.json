@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortImports": true,
+  "ignorePatterns": [
+    "project.private.config.json",
+    ".vscode/**",
+    ".idea/**",
+    "package-lock.json",
+    ".claude/**",
+    ".superpowers/**",
+    "docs/superpowers/**",
+    "**/*.wxml",
+    "**/*.wxss"
+  ]
+}

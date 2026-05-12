@@ -1,7 +1,7 @@
-import { parsePir, calcPrecise, calcEstimate } from '../../utils/pir';
-import type { PreciseInput, EstimateInput, CalcResult } from '../../utils/pir';
-import { addHistory, getLastForm, setLastForm, newId } from '../../utils/storage';
-import { round1, formatPirPercent } from '../../utils/format';
+import { round1, formatPirPercent } from "../../utils/format";
+import { parsePir, calcPrecise, calcEstimate } from "../../utils/pir";
+import type { PreciseInput, EstimateInput, CalcResult } from "../../utils/pir";
+import { addHistory, getLastForm, setLastForm, newId } from "../../utils/storage";
 
 interface FormState {
   vCannon: string;
@@ -22,15 +22,20 @@ interface DisplayResult {
 }
 
 const EMPTY_FORM: FormState = {
-  vCannon: '1000', pir: '2', vFinal: '500',
-  vOut: '', d: '', p: '', q: '',
+  vCannon: "1000",
+  pir: "2",
+  vFinal: "500",
+  vOut: "",
+  d: "",
+  p: "",
+  q: "",
 };
 
 Page({
   data: {
-    mode: 'precise' as 'precise' | 'estimate',
+    mode: "precise" as "precise" | "estimate",
     form: { ...EMPTY_FORM },
-    errorMsg: '',
+    errorMsg: "",
     warnings: [] as string[],
     result: null as DisplayResult | null,
     detailOpen: false,
@@ -47,19 +52,19 @@ Page({
     form.vCannon = String(last.vCannon);
     form.pir = pirToInputStr(last.pir);
     form.vFinal = String(last.vFinal);
-    if (last.mode === 'precise') {
+    if (last.mode === "precise") {
       form.vOut = String(last.vOut);
     } else {
       if (last.d != null) form.d = String(last.d);
       if (last.p != null) form.p = String(last.p);
       if (last.q != null) form.q = String(last.q);
     }
-    this.setData({ mode: last.mode, form, errorMsg: '', warnings: [], result: null });
+    this.setData({ mode: last.mode, form, errorMsg: "", warnings: [], result: null });
   },
 
   switchMode(e: WechatMiniprogram.TouchEvent) {
-    const mode = e.currentTarget.dataset.mode as 'precise' | 'estimate';
-    this.setData({ mode, errorMsg: '', warnings: [], result: null });
+    const mode = e.currentTarget.dataset.mode as "precise" | "estimate";
+    this.setData({ mode, errorMsg: "", warnings: [], result: null });
   },
 
   onField(e: WechatMiniprogram.CustomEvent<{ value: string }>) {
@@ -75,22 +80,24 @@ Page({
     try {
       const { mode, form } = this.data;
       const pir = parsePir(form.pir);
-      const vCannon = mustNumber(form.vCannon, 'PA 壶容量');
-      const vFinal = mustNumber(form.vFinal, '配制量');
+      const vCannon = mustNumber(form.vCannon, "PA 壶容量");
+      const vFinal = mustNumber(form.vFinal, "配制量");
 
       let result: CalcResult;
       let input: PreciseInput | EstimateInput;
-      if (mode === 'precise') {
-        const vOut = mustNumber(form.vOut, '实测出水量');
-        input = { mode: 'precise', vOut, vCannon, pir, vFinal };
+      if (mode === "precise") {
+        const vOut = mustNumber(form.vOut, "实测出水量");
+        input = { mode: "precise", vOut, vCannon, pir, vFinal };
         result = calcPrecise(input);
       } else {
         input = {
-          mode: 'estimate',
+          mode: "estimate",
           d: form.d ? Number(form.d) : undefined,
           p: form.p ? Number(form.p) : undefined,
           q: form.q ? Number(form.q) : undefined,
-          vCannon, pir, vFinal,
+          vCannon,
+          pir,
+          vFinal,
         };
         result = calcEstimate(input);
       }
@@ -103,7 +110,7 @@ Page({
         vWaterRaw: result.vWater.toFixed(4),
       };
 
-      this.setData({ errorMsg: '', warnings: result.warnings, result: display, detailOpen: false });
+      this.setData({ errorMsg: "", warnings: result.warnings, result: display, detailOpen: false });
 
       // 持久化
       setLastForm(input);

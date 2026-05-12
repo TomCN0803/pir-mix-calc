@@ -17,9 +17,9 @@
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
-      { "pagePath": "pages/calc/index",    "text": "计算" },
+      { "pagePath": "pages/calc/index", "text": "计算" },
       { "pagePath": "pages/history/index", "text": "历史" },
-      { "pagePath": "pages/about/index",   "text": "关于" }
+      { "pagePath": "pages/about/index", "text": "关于" }
     ]
   },
   "style": "v2",

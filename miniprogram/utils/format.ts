@@ -9,7 +9,7 @@ export function round1(x: number): number {
 // < 1% 时多保留 1 位小数防止精度丢失。
 export function formatPirPercent(pir: number): string {
   const decimals = pir < 0.01 ? 2 : 1;
-  return (pir * 100).toFixed(decimals).replace(/\.?0+$/, '');
+  return (pir * 100).toFixed(decimals).replace(/\.?0+$/, "");
 }
 
 function startOfDay(ts: number): number {
@@ -27,10 +27,10 @@ export function formatRelativeTime(ts: number, now: number = Date.now()): string
 
   if (diffDays === 0) {
     const d = new Date(ts);
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
-  if (diffDays === 1) return '昨天';
-  if (diffDays === 2) return '前天';
+  if (diffDays === 1) return "昨天";
+  if (diffDays === 2) return "前天";
   const d = new Date(ts);
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }

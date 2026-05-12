@@ -1,7 +1,5 @@
-import {
-  STORAGE_KEY_HISTORY, STORAGE_KEY_LAST_FORM, HISTORY_LIMIT,
-} from './constants';
-import type { PreciseInput, EstimateInput, CalcResult } from './pir';
+import { STORAGE_KEY_HISTORY, STORAGE_KEY_LAST_FORM, HISTORY_LIMIT } from "./constants";
+import type { PreciseInput, EstimateInput, CalcResult } from "./pir";
 
 export interface HistoryEntry {
   id: string;
@@ -32,7 +30,7 @@ export function addHistory(entry: HistoryEntry): void {
 }
 
 export function deleteHistory(id: string): void {
-  const list = getHistory().filter(e => e.id !== id);
+  const list = getHistory().filter((e) => e.id !== id);
   wx.setStorageSync(STORAGE_KEY_HISTORY, list);
 }
 
@@ -42,7 +40,7 @@ export function clearHistory(): void {
 
 export function getLastForm(): PreciseInput | EstimateInput | null {
   const v = wx.getStorageSync(STORAGE_KEY_LAST_FORM);
-  if (!v || typeof v !== 'object') return null;
+  if (!v || typeof v !== "object") return null;
   return v as PreciseInput | EstimateInput;
 }
 

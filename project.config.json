@@ -4,9 +4,7 @@
   "appid": "wx29eb9f2d92780478",
   "projectname": "pir-mix-calc",
   "setting": {
-    "useCompilerPlugins": [
-      "typescript"
-    ],
+    "useCompilerPlugins": ["typescript"],
     "es6": true,
     "minified": true,
     "postcss": false,
