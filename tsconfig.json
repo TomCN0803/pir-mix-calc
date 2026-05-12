@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noImplicitAny": true,
+    "lib": ["ES2020"],
+    "types": ["miniprogram-api-typings", "jest", "node"],
+    "outDir": "./dist",
+    "rootDir": "./"
+  },
+  "include": ["miniprogram/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
