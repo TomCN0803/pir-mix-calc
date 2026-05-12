@@ -44,6 +44,23 @@ describe('history storage', () => {
     expect(list.map(e => e.id)).toEqual(['id-2']);
   });
 
+  test('与 list[0] 输入完全相同时跳过（防连点同样输入挤掉历史）', () => {
+    addHistory(mkEntry(1, 1000));
+    addHistory(mkEntry(1, 2000));   // 同 input，不同 id/ts → 应被跳过
+    const list = getHistory();
+    expect(list.length).toBe(1);
+    expect(list[0].id).toBe('id-1');
+  });
+
+  test('输入不同时正常追加', () => {
+    addHistory(mkEntry(1, 1000));
+    addHistory(mkEntry(2, 2000));   // 不同 input → 写入
+    addHistory(mkEntry(2, 3000));   // 与 list[0] 同 input → 跳过
+    const list = getHistory();
+    expect(list.length).toBe(2);
+    expect(list[0].id).toBe('id-2');
+  });
+
   test('超过 HISTORY_LIMIT 时 FIFO 截断', () => {
     for (let i = 0; i < HISTORY_LIMIT + 5; i++) {
       addHistory(mkEntry(i, 1000 + i));

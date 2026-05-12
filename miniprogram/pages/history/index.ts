@@ -1,6 +1,6 @@
 import { getHistory } from '../../utils/storage';
 import type { HistoryEntry } from '../../utils/storage';
-import { round1, formatRelativeTime } from '../../utils/format';
+import { round1, formatRelativeTime, formatPirPercent } from '../../utils/format';
 
 interface DisplayItem {
   id: string;
@@ -26,9 +26,8 @@ Page({
 
 function toDisplay(e: HistoryEntry): DisplayItem {
   const { input, result } = e;
-  const pirPercent = (input.pir * 100).toFixed(input.pir < 0.01 ? 2 : 1).replace(/\.0$/, '');
   const subParts: string[] = [
-    `PIR ${pirPercent}%`,
+    `PIR ${formatPirPercent(input.pir)}%`,
     `${input.vCannon}ml`,
   ];
   if (input.mode === 'estimate' && input.d != null) {

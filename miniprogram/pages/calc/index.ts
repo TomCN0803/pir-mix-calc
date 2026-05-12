@@ -1,7 +1,7 @@
 import { parsePir, calcPrecise, calcEstimate } from '../../utils/pir';
 import type { PreciseInput, EstimateInput, CalcResult } from '../../utils/pir';
 import { addHistory, getLastForm, setLastForm, newId } from '../../utils/storage';
-import { round1 } from '../../utils/format';
+import { round1, formatPirPercent } from '../../utils/format';
 
 interface FormState {
   vCannon: string;
@@ -121,6 +121,7 @@ function mustNumber(s: string, label: string): number {
 }
 
 function pirToInputStr(p: number): string {
-  // 把内部小数 PIR 转回用户友好的百分数字符串（如 0.02 → "2"）
-  return String(Number((p * 100).toFixed(4)));
+  // 始终输出带 % 的字符串，避免 sub-1% 值（如 0.0005）回填后被 parsePir 误读为小数。
+  // 如 0.02 → "2%"；0.0005 → "0.05%"。
+  return `${formatPirPercent(p)}%`;
 }

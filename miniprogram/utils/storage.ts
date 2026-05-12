@@ -22,6 +22,10 @@ export function getHistory(): HistoryEntry[] {
 
 export function addHistory(entry: HistoryEntry): void {
   const list = getHistory();
+  // 防连点：与 list[0] 输入完全相同时跳过（计算函数仍会执行，仅历史不重复）
+  if (list.length > 0 && JSON.stringify(list[0].input) === JSON.stringify(entry.input)) {
+    return;
+  }
   list.unshift(entry);
   if (list.length > HISTORY_LIMIT) list.length = HISTORY_LIMIT;
   wx.setStorageSync(STORAGE_KEY_HISTORY, list);

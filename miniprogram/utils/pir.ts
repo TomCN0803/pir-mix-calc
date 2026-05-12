@@ -1,5 +1,5 @@
 import {
-  COMMON_D, D_REF, P_REF, R_REF,
+  COMMON_D, D_REF, P_REF, Q_REF, R_REF,
   D_MIN, D_MAX, P_MIN, P_MAX, DEFAULT_P,
   Q_DEVIATION_THRESHOLD,
 } from './constants';
@@ -25,6 +25,8 @@ export interface PreciseInput {
   vFinal: number;
 }
 
+// NOTE: spec §5.1 把 d 写成必填，但实际上 d 与 q 至少填一项即可（例 2.4 自动推荐 D）。
+// 此处放宽为可选，运行时 calcEstimate 会校验「d 与 q 都为空」并抛错。
 export interface EstimateInput {
   mode: 'estimate';
   d?: number;
@@ -63,11 +65,11 @@ export function calcPrecise(input: PreciseInput): CalcResult {
 }
 
 export function predictQ(d: number, p: number): number {
-  return 7.0 * Math.pow(d / D_REF, 2) * Math.sqrt(p / P_REF);
+  return Q_REF * Math.pow(d / D_REF, 2) * Math.sqrt(p / P_REF);
 }
 
 export function recommendD(q: number, p: number): number {
-  const raw = D_REF * Math.sqrt(q / 7) * Math.pow(p / P_REF, -0.25);
+  const raw = D_REF * Math.sqrt(q / Q_REF) * Math.pow(p / P_REF, -0.25);
   return COMMON_D.reduce((best, d) =>
     Math.abs(d - raw) < Math.abs(best - raw) ? d : best
   );

@@ -1,6 +1,6 @@
 import { getHistory, deleteHistory, setLastForm } from '../../utils/storage';
 import type { HistoryEntry } from '../../utils/storage';
-import { round1 } from '../../utils/format';
+import { round1, formatPirPercent } from '../../utils/format';
 
 Page({
   data: {
@@ -20,7 +20,7 @@ Page({
 
     const { input, result } = entry;
     const rows: { k: string; v: string }[] = [
-      { k: 'PIR',      v: `${(input.pir * 100).toFixed(input.pir < 0.01 ? 2 : 1).replace(/\.0$/, '')}%` },
+      { k: 'PIR',      v: `${formatPirPercent(input.pir)}%` },
       { k: 'V_cannon', v: `${input.vCannon} ml` },
       { k: 'V_final',  v: `${input.vFinal} ml` },
     ];

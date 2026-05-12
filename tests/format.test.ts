@@ -1,4 +1,5 @@
-import { round1, formatRelativeTime } from '../miniprogram/utils/format';
+import { round1, formatRelativeTime, formatPirPercent } from '../miniprogram/utils/format';
+import { parsePir } from '../miniprogram/utils/pir';
 
 describe('round1', () => {
   test.each([
@@ -10,6 +11,27 @@ describe('round1', () => {
   ])('round1(%p) = %p', (input, expected) => {
     expect(round1(input)).toBe(expected);
   });
+});
+
+describe('formatPirPercent', () => {
+  test.each([
+    [0.02,   '2'],
+    [0.005,  '0.5'],
+    [0.0005, '0.05'],
+    [0.001,  '0.1'],
+    [0.025,  '2.5'],
+    [0.05,   '5'],
+  ])('formatPirPercent(%p) = %p', (input, expected) => {
+    expect(formatPirPercent(input as number)).toBe(expected);
+  });
+
+  // round-trip：formatPirPercent + "%" 喂回 parsePir 必须还原原值（pirToInputStr 的行为契约）
+  test.each([0.02, 0.005, 0.0005, 0.001, 0.025, 0.05])(
+    'round-trip parsePir(formatPirPercent(%p) + "%%") ≈ %p',
+    (pir) => {
+      expect(parsePir(`${formatPirPercent(pir)}%`)).toBeCloseTo(pir, 6);
+    }
+  );
 });
 
 describe('formatRelativeTime', () => {

@@ -2,6 +2,7 @@
 export const R_REF = 12;
 export const D_REF = 1.25;     // mm
 export const P_REF = 120;      // bar
+export const Q_REF = 7.0;      // L/min（D_REF + P_REF 下的参考流量）
 
 // 输入校验范围
 export const D_MIN = 0.6, D_MAX = 3.0;

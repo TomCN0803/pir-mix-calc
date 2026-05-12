@@ -2,6 +2,16 @@ export function round1(x: number): number {
   return Math.round(x * 10) / 10;
 }
 
+// 把内部小数 PIR 格式化为带 % 的字符串（不含 % 符号本身）
+//   0.02   → "2"
+//   0.005  → "0.5"
+//   0.0005 → "0.05"
+// < 1% 时多保留 1 位小数防止精度丢失。
+export function formatPirPercent(pir: number): string {
+  const decimals = pir < 0.01 ? 2 : 1;
+  return (pir * 100).toFixed(decimals).replace(/\.?0+$/, '');
+}
+
 function startOfDay(ts: number): number {
   const d = new Date(ts);
   d.setHours(0, 0, 0, 0);
