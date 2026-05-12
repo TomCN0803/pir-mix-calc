@@ -1,0 +1,75 @@
+import {
+  getHistory, addHistory, deleteHistory,
+  getLastForm, setLastForm, clearLastForm,
+} from '../miniprogram/utils/storage';
+import type { HistoryEntry } from '../miniprogram/utils/storage';
+import type { PreciseInput, CalcResult } from '../miniprogram/utils/pir';
+import { HISTORY_LIMIT } from '../miniprogram/utils/constants';
+
+declare const wx: { __clearStorageForTest: () => void };
+
+beforeEach(() => {
+  wx.__clearStorageForTest();
+});
+
+const mkInput = (i: number): PreciseInput => ({
+  mode: 'precise', vOut: 11000 + i, vCannon: 1000, pir: 0.02, vFinal: 500,
+});
+const mkResult = (i: number): CalcResult => ({
+  vChem: 100 + i, vWater: 400 - i, R: 11 + i / 100, warnings: [],
+});
+const mkEntry = (i: number, ts: number): HistoryEntry => ({
+  id: `id-${i}`, createdAt: ts, input: mkInput(i), result: mkResult(i),
+});
+
+describe('history storage', () => {
+  test('空时返回空数组', () => {
+    expect(getHistory()).toEqual([]);
+  });
+
+  test('addHistory 后能取回；最新在前', () => {
+    addHistory(mkEntry(1, 1000));
+    addHistory(mkEntry(2, 2000));
+    const list = getHistory();
+    expect(list.length).toBe(2);
+    expect(list[0].id).toBe('id-2');
+    expect(list[1].id).toBe('id-1');
+  });
+
+  test('deleteHistory 按 id 删除', () => {
+    addHistory(mkEntry(1, 1000));
+    addHistory(mkEntry(2, 2000));
+    deleteHistory('id-1');
+    const list = getHistory();
+    expect(list.map(e => e.id)).toEqual(['id-2']);
+  });
+
+  test('超过 HISTORY_LIMIT 时 FIFO 截断', () => {
+    for (let i = 0; i < HISTORY_LIMIT + 5; i++) {
+      addHistory(mkEntry(i, 1000 + i));
+    }
+    const list = getHistory();
+    expect(list.length).toBe(HISTORY_LIMIT);
+    // 最早的 5 条被丢
+    expect(list[list.length - 1].id).toBe('id-5');
+    expect(list[0].id).toBe(`id-${HISTORY_LIMIT + 4}`);
+  });
+});
+
+describe('lastForm storage', () => {
+  test('空时返回 null', () => {
+    expect(getLastForm()).toBeNull();
+  });
+
+  test('set / get 一致', () => {
+    const input = mkInput(7);
+    setLastForm(input);
+    expect(getLastForm()).toEqual(input);
+  });
+
+  test('clearLastForm 后变 null', () => {
+    setLastForm(mkInput(7));
+    clearLastForm();
+    expect(getLastForm()).toBeNull();
+  });
+});
