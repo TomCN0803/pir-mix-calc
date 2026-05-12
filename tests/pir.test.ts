@@ -1,4 +1,4 @@
-import { parsePir, calcPrecise, predictQ, recommendD } from '../miniprogram/utils/pir';
+import { parsePir, calcPrecise, predictQ, recommendD, calcEstimate } from '../miniprogram/utils/pir';
 
 describe('parsePir', () => {
   test.each([
@@ -93,5 +93,70 @@ describe('recommendD', () => {
   test('Q=10, P=120 → 1.5 mm', () => {
     // raw = 1.25 × √(10/7) ≈ 1.494
     expect(recommendD(10, 120)).toBe(1.5);
+  });
+});
+
+describe('calcEstimate', () => {
+  // 设计文档 §4.4.8 的 5 个 worked example
+  test('例 2.1：中等家用机 K5 标准', () => {
+    const r = calcEstimate({ mode: 'estimate', d: 1.25, p: 120, vCannon: 1000, pir: 0.02, vFinal: 500 });
+    expect(r.R).toBeCloseTo(12.0, 2);
+    expect(r.vChem).toBeCloseTo(120, 1);
+    expect(r.vWater).toBeCloseTo(380, 1);
+    expect(r.warnings).toEqual([]);
+  });
+
+  test('例 2.2：K5 高压版 D=1.4 P=145 PIR=1%', () => {
+    const r = calcEstimate({ mode: 'estimate', d: 1.4, p: 145, vCannon: 1000, pir: 0.01, vFinal: 500 });
+    expect(r.R).toBeCloseTo(8.70, 1);
+    expect(r.vChem).toBeCloseTo(43.5, 1);
+    expect(r.vWater).toBeCloseTo(456.5, 1);
+  });
+
+  test('例 2.3：小喷芯便携机 D=1.0 P=100 PIR=2%', () => {
+    const r = calcEstimate({ mode: 'estimate', d: 1.0, p: 100, vCannon: 1000, pir: 0.02, vFinal: 500 });
+    expect(r.R).toBeCloseTo(20.54, 1);
+    expect(r.vChem).toBeCloseTo(205.4, 1);
+    expect(r.vWater).toBeCloseTo(294.6, 1);
+  });
+
+  test('例 2.4：仅填 Q，自动推荐 D', () => {
+    const r = calcEstimate({ mode: 'estimate', q: 8, p: 120, vCannon: 1000, pir: 0.02, vFinal: 500 });
+    expect(r.vChem).toBeCloseTo(95.7, 1);
+    expect(r.vWater).toBeCloseTo(404.3, 1);
+    expect(r.warnings.some(w => w.includes('推荐'))).toBe(true);
+  });
+
+  test('例 2.5：D=1.25 但 Q=12 触发 sanity warning', () => {
+    const r = calcEstimate({ mode: 'estimate', d: 1.25, q: 12, p: 120, vCannon: 1000, pir: 0.02, vFinal: 500 });
+    expect(r.R).toBeCloseTo(12.0, 2);
+    expect(r.warnings.some(w => w.includes('偏差'))).toBe(true);
+  });
+
+  test('硬错误：D 与 Q 都为空', () => {
+    expect(() =>
+      calcEstimate({ mode: 'estimate', vCannon: 1000, pir: 0.02, vFinal: 500 })
+    ).toThrow(/喷芯|流量/);
+  });
+
+  test('D 越界 → 夹紧并 warning', () => {
+    // pir=0.005 避免夹紧后 R×pir≥1 的硬错误（d=0.6→R≈52, 52×0.005=0.26<1）
+    const r = calcEstimate({ mode: 'estimate', d: 0.3, vCannon: 1000, pir: 0.005, vFinal: 500 });
+    expect(r.warnings.some(w => w.includes('喷芯'))).toBe(true);
+    // 夹紧到 0.6
+    const ref = calcEstimate({ mode: 'estimate', d: 0.6, vCannon: 1000, pir: 0.005, vFinal: 500 });
+    expect(r.R).toBeCloseTo(ref.R, 4);
+  });
+
+  test('P 越界 → 夹紧并 warning', () => {
+    const r = calcEstimate({ mode: 'estimate', d: 1.25, p: 300, vCannon: 1000, pir: 0.02, vFinal: 500 });
+    expect(r.warnings.some(w => w.includes('压力'))).toBe(true);
+  });
+
+  test('硬错误：R × p ≥ 1', () => {
+    // 选个极端：D 很小、PIR 很高
+    expect(() =>
+      calcEstimate({ mode: 'estimate', d: 0.6, p: 250, pir: 0.5, vCannon: 1000, vFinal: 500 })
+    ).toThrow(/PIR/);
   });
 });

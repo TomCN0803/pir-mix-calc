@@ -1,4 +1,8 @@
-import { COMMON_D, D_REF, P_REF } from './constants';
+import {
+  COMMON_D, D_REF, P_REF, R_REF,
+  D_MIN, D_MAX, P_MIN, P_MAX, DEFAULT_P,
+  Q_DEVIATION_THRESHOLD,
+} from './constants';
 
 export function parsePir(input: string | number): number {
   const raw = typeof input === 'number' ? String(input) : input.trim();
@@ -67,4 +71,63 @@ export function recommendD(q: number, p: number): number {
   return COMMON_D.reduce((best, d) =>
     Math.abs(d - raw) < Math.abs(best - raw) ? d : best
   );
+}
+
+function clamp(x: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, x));
+}
+
+export function calcEstimate(input: EstimateInput): CalcResult {
+  if (input.d == null && input.q == null) {
+    throw new Error('请至少填喷芯口径或洗车机流量');
+  }
+  validateCommon(input.vCannon, input.vFinal);
+
+  const warnings: string[] = [];
+
+  // P 默认 + 夹紧
+  let p = input.p ?? DEFAULT_P;
+  if (p < P_MIN || p > P_MAX) {
+    const clamped = clamp(p, P_MIN, P_MAX);
+    warnings.push(`压力 ${p} bar 超出常见范围，已按 ${clamped} bar 计算`);
+    p = clamped;
+  }
+
+  // D：用户填了就夹紧；没填则用 Q 推
+  let d: number;
+  let dAutoRecommended = false;
+  if (input.d != null) {
+    if (input.d < D_MIN || input.d > D_MAX) {
+      const clamped = clamp(input.d, D_MIN, D_MAX);
+      warnings.push(`喷芯口径 ${input.d} mm 超出常见范围，已按 ${clamped} mm 计算`);
+      d = clamped;
+    } else {
+      d = input.d;
+    }
+  } else {
+    d = recommendD(input.q!, p);
+    warnings.push(`已根据流量推荐喷芯口径 ${d} mm，可手动修改`);
+    dAutoRecommended = true;
+  }
+
+  // Sanity check：D 与 Q 同时给（且 D 非自动推荐）时
+  if (!dAutoRecommended && input.q != null) {
+    const qPred = predictQ(d, p);
+    const dev = Math.abs(input.q - qPred) / qPred;
+    if (dev > Q_DEVIATION_THRESHOLD) {
+      warnings.push(
+        `输入流量 ${input.q} L/min 与该喷芯理论流量 ${qPred.toFixed(1)} L/min 偏差 ${(dev * 100).toFixed(0)}%，请核对喷芯口径或洗车机参数`
+      );
+    }
+  }
+
+  const R = R_REF * Math.pow(D_REF / d, 2) * Math.sqrt(P_REF / p);
+
+  if (R * input.pir >= 1) {
+    throw new Error('PIR 过高 / 稀释比过大，物理上无法满足。请降低 PIR 或检查数据');
+  }
+
+  const vChem = input.vFinal * R * input.pir;
+  const vWater = input.vFinal - vChem;
+  return { vChem, vWater, R, warnings };
 }
