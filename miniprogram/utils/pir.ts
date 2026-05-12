@@ -1,4 +1,4 @@
-import { COMMON_D, D_REF, P_REF, R_REF } from './constants';
+import { COMMON_D, D_REF, P_REF } from './constants';
 
 export function parsePir(input: string | number): number {
   const raw = typeof input === 'number' ? String(input) : input.trim();
