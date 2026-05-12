@@ -1,0 +1,19 @@
+<view class="li {{error ? 'li--error' : ''}}">
+  <view class="li__label">
+    <text>{{label}}</text>
+    <text wx:if="{{optional}}" class="li__opt">选填</text>
+  </view>
+  <view class="li__right">
+    <input
+      class="li__input"
+      type="digit"
+      value="{{value}}"
+      placeholder="{{placeholder}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+    />
+    <text class="li__unit" wx:if="{{unit}}">{{unit}}</text>
+  </view>
+</view>
+<view wx:if="{{errorMsg}}" class="li__errmsg">{{errorMsg}}</view>
