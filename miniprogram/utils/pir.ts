@@ -1,3 +1,5 @@
+import { COMMON_D, D_REF, P_REF, R_REF } from './constants';
+
 export function parsePir(input: string | number): number {
   const raw = typeof input === 'number' ? String(input) : input.trim();
   const hasPercent = raw.includes('%');
@@ -54,4 +56,15 @@ export function calcPrecise(input: PreciseInput): CalcResult {
   const vChem = input.vFinal * R * input.pir;
   const vWater = input.vFinal - vChem;
   return { vChem, vWater, R, warnings: [] };
+}
+
+export function predictQ(d: number, p: number): number {
+  return 7.0 * Math.pow(d / D_REF, 2) * Math.sqrt(p / P_REF);
+}
+
+export function recommendD(q: number, p: number): number {
+  const raw = D_REF * Math.sqrt(q / 7) * Math.pow(p / P_REF, -0.25);
+  return COMMON_D.reduce((best, d) =>
+    Math.abs(d - raw) < Math.abs(best - raw) ? d : best
+  );
 }

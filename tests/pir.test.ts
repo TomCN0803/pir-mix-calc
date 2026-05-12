@@ -1,4 +1,4 @@
-import { parsePir, calcPrecise } from '../miniprogram/utils/pir';
+import { parsePir, calcPrecise, predictQ, recommendD } from '../miniprogram/utils/pir';
 
 describe('parsePir', () => {
   test.each([
@@ -69,5 +69,29 @@ describe('calcPrecise', () => {
     expect(() =>
       calcPrecise({ mode: 'precise', vOut: 11356, vCannon: 1000, pir: 0.02, vFinal: 0 })
     ).toThrow();
+  });
+});
+
+describe('predictQ', () => {
+  test('参考点 D=1.25, P=120 → 7 L/min', () => {
+    expect(predictQ(1.25, 120)).toBeCloseTo(7.0, 4);
+  });
+  test('D=1.4, P=120', () => {
+    // 7 × (1.4/1.25)² ≈ 7 × 1.2544 = 8.78
+    expect(predictQ(1.4, 120)).toBeCloseTo(8.78, 1);
+  });
+});
+
+describe('recommendD', () => {
+  test('Q=8, P=120 → 1.4 mm（例 2.4 入口）', () => {
+    // raw = 1.25 × √(8/7) × 1 ≈ 1.336，最接近 1.4
+    expect(recommendD(8, 120)).toBe(1.4);
+  });
+  test('Q=7, P=120 → 1.25 mm', () => {
+    expect(recommendD(7, 120)).toBe(1.25);
+  });
+  test('Q=10, P=120 → 1.5 mm', () => {
+    // raw = 1.25 × √(10/7) ≈ 1.494
+    expect(recommendD(10, 120)).toBe(1.5);
   });
 });
