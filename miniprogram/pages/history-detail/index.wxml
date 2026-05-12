@@ -1,0 +1,27 @@
+<view wx:if="{{!entry}}" class="page">
+  <view class="empty">记录不存在或已被删除</view>
+</view>
+
+<view wx:else class="page">
+  <view class="meta">{{timeFmt}} · {{modeLabel}}</view>
+
+  <view class="section">
+    <view class="section__title">配方</view>
+    <view class="kv"><text class="k">药剂</text><text class="v">{{result.vChemFmt}}<text class="u">ml</text></text></view>
+    <view class="kv"><text class="k">加水</text><text class="v">{{result.vWaterFmt}}<text class="u">ml</text></text></view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">参数</view>
+    <view wx:for="{{paramRows}}" wx:key="k" class="kv">
+      <text class="k">{{item.k}}</text><text class="v-sm">{{item.v}}</text>
+    </view>
+  </view>
+
+  <view wx:for="{{warnings}}" wx:key="*this" class="alert alert-warn">
+    <text class="ic">!</text><text>{{item}}</text>
+  </view>
+
+  <button class="btn-primary" bindtap="onRecalc">再算一次</button>
+  <button class="btn-ghost" bindtap="onDelete">删除</button>
+</view>
