@@ -1,29 +1,137 @@
 <view class="page about">
-  <view class="block">
-    <view class="block__h">什么是 PIR</view>
-    <text>PIR（Panel Impact Ratio）= 落在车身漆面的混合水流中，药剂所占的体积比。是药剂厂商指定使用浓度的标准方式。</text>
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero__eyebrow">
+      <text class="hero__tag">DOC</text>
+      <text class="hero__sep">/</text>
+      <text class="hero__ver">SPEC · v1.0.0</text>
+    </view>
+    <view class="hero__title">
+      <text class="hero__title-main">PIR</text>
+      <text class="hero__title-sub">mix calc</text>
+    </view>
+    <view class="hero__lede">车身漆面药剂体积比的标准计算工具 — 精确与估算两套模型，一处可查的技术规范。</view>
+
+    <!-- Ratio illustration -->
+    <view class="ratio">
+      <view class="ratio__caption">
+        <text class="ratio__cap-k">PIR</text>
+        <text class="ratio__cap-v">≈ 2%</text>
+      </view>
+      <view class="ratio__bar">
+        <view class="ratio__chem"></view>
+      </view>
+      <view class="ratio__legend">
+        <view class="ratio__cell">
+          <view class="ratio__dot ratio__dot--chem"></view>
+          <text class="ratio__lbl">药剂 / chemical</text>
+        </view>
+        <view class="ratio__cell">
+          <view class="ratio__dot ratio__dot--water"></view>
+          <text class="ratio__lbl">清水 / water</text>
+        </view>
+      </view>
+    </view>
   </view>
 
-  <view class="block">
-    <view class="block__h">精确模式公式</view>
-    <text>R = V_out / V_cannon</text>
-    <text>V_chem = V_final × R × p</text>
-    <text>V_water = V_final − V_chem</text>
+  <!-- 01 Definition -->
+  <view class="sec">
+    <view class="sec__num">01</view>
+    <view class="sec__head">
+      <view class="sec__kicker">Definition</view>
+      <view class="sec__title">什么是 PIR</view>
+    </view>
+    <view class="sec__body">
+      <text class="prose"><text class="prose__lead">PIR</text>（Panel Impact Ratio）= 落在车身漆面的混合水流中，药剂所占的体积比。</text>
+      <text class="prose prose__sub">— 这是药剂厂商指定使用浓度的标准方式。</text>
+    </view>
   </view>
 
-  <view class="block">
-    <view class="block__h">估算模式公式</view>
-    <text>R = R_ref × (D_ref / D)² × √(P_ref / P)</text>
-    <text>锚点：R_ref = 12, D_ref = 1.25 mm, P_ref = 120 bar（中等家用机校准）</text>
+  <!-- 02 Precise -->
+  <view class="sec">
+    <view class="sec__num">02</view>
+    <view class="sec__head">
+      <view class="sec__kicker">Precise Mode</view>
+      <view class="sec__title">精确模式公式</view>
+    </view>
+    <view class="formula">
+      <view class="formula__row">
+        <text class="formula__lhs">R</text>
+        <text class="formula__eq">=</text>
+        <text class="formula__rhs">V_out / V_cannon</text>
+      </view>
+      <view class="formula__row">
+        <text class="formula__lhs">V_chem</text>
+        <text class="formula__eq">=</text>
+        <text class="formula__rhs">V_final × R × p</text>
+      </view>
+      <view class="formula__row">
+        <text class="formula__lhs">V_water</text>
+        <text class="formula__eq">=</text>
+        <text class="formula__rhs">V_final − V_chem</text>
+      </view>
+    </view>
   </view>
 
-  <view class="alert alert-warn">
-    <text class="ic">!</text>
-    <text>估算模式基于经验校准，误差可能 ±30%。介意精度请用精确模式做一次喷水实验校准。</text>
+  <!-- 03 Estimate -->
+  <view class="sec">
+    <view class="sec__num">03</view>
+    <view class="sec__head">
+      <view class="sec__kicker">Estimate Mode</view>
+      <view class="sec__title">估算模式公式</view>
+    </view>
+    <view class="formula">
+      <view class="formula__row formula__row--wide">
+        <text class="formula__lhs">R</text>
+        <text class="formula__eq">=</text>
+        <text class="formula__rhs">R_ref × (D_ref / D)² × √(P_ref / P)</text>
+      </view>
+    </view>
+
+    <view class="anchor">
+      <text class="anchor__label">Anchor / 锚点</text>
+      <view class="anchor__row">
+        <view class="anchor__cell">
+          <text class="anchor__k">R_ref</text>
+          <text class="anchor__v">12</text>
+        </view>
+        <view class="anchor__div"></view>
+        <view class="anchor__cell">
+          <text class="anchor__k">D_ref</text>
+          <text class="anchor__v">1.25<text class="anchor__u">mm</text></text>
+        </view>
+        <view class="anchor__div"></view>
+        <view class="anchor__cell">
+          <text class="anchor__k">P_ref</text>
+          <text class="anchor__v">120<text class="anchor__u">bar</text></text>
+        </view>
+      </view>
+      <text class="anchor__note">— 中等家用机校准 —</text>
+    </view>
   </view>
 
-  <view class="meta">
-    <text>v1.0.0</text>
-    <text class="dim">反馈：github.com/TomCN0803/pir-mix-calc/issues</text>
+  <!-- Callout -->
+  <view class="callout">
+    <view class="callout__bar"></view>
+    <view class="callout__body">
+      <view class="callout__head">
+        <text class="callout__ic">!</text>
+        <text class="callout__title">误差提示 / Caveat</text>
+      </view>
+      <text class="callout__text">估算模式基于经验校准，误差可能 ±30%。介意精度请用精确模式做一次喷水实验校准。</text>
+    </view>
+  </view>
+
+  <!-- Footer -->
+  <view class="foot">
+    <view class="foot__row">
+      <text class="foot__k">Version</text>
+      <text class="foot__v">v1.0.0</text>
+    </view>
+    <view class="foot__row">
+      <text class="foot__k">Feedback</text>
+      <text class="foot__v foot__v--mono">github.com/TomCN0803/pir-mix-calc/issues</text>
+    </view>
+    <view class="foot__sig">— END OF DOCUMENT —</view>
   </view>
 </view>
