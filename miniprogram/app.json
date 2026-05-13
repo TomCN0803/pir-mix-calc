@@ -17,9 +17,24 @@
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
-      { "pagePath": "pages/calc/index", "text": "计算" },
-      { "pagePath": "pages/history/index", "text": "历史" },
-      { "pagePath": "pages/about/index", "text": "关于" }
+      {
+        "pagePath": "pages/calc/index",
+        "text": "计算",
+        "iconPath": "images/tabbar/calc.png",
+        "selectedIconPath": "images/tabbar/calc-active.png"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "历史",
+        "iconPath": "images/tabbar/history.png",
+        "selectedIconPath": "images/tabbar/history-active.png"
+      },
+      {
+        "pagePath": "pages/about/index",
+        "text": "关于",
+        "iconPath": "images/tabbar/about.png",
+        "selectedIconPath": "images/tabbar/about-active.png"
+      }
     ]
   },
   "style": "v2",
